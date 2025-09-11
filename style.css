@@ -49,12 +49,70 @@ table {
 }
 
 nav {
-	width: 100%;
 	padding: 1em;
 	background-image: linear-gradient(to left, rgb(84, 4, 84), rgb(93, 93, 245));
 	font-size: 2em;
 	font-weight: bold;
 	color: white;
 	font-weight: bold;
+	border-radius: 0px 0px 30px 30px;
+}
+
+#container {
+	margin: 0 auto;
+	margin-top: 2em;
+	width: 70%;
+	height: 800px;
+	overflow-y: scroll;
+	scrollbar-width: none;
+}
+
+#container > .toDoBox {
+box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.183);
+padding: 3em;
+margin: 2em auto;
+width: 70%;
+border-radius: 20px;
+height: 450px;
+position: relative;
+}
+
+#container > .toDoBox > h1 {
+	text-align: center;
+	font-weight: bold;
+	font-size: 2em;
+}
+
+#container > .toDoBox > form {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	font-size: 1.5em;
+	margin-top: 2em;
+}
+
+#container > .toDoBox > form > input {
+	font-size: 1em;
+	padding: 1em;
+	border-radius: 20px;
+}
+#container > .toDoBox > form > #deleteAll {
+	position: absolute;
+	right: 6%;
+	top: 33%;
+	padding: 1em;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+#container > .toDoBox > form > #submit-btn {
+	cursor: pointer;
+	width: 200px;
+	position: absolute;
+	bottom: 5%;
+	right: 5%;
+	background-color: rgb(120, 163, 255);
+	font-weight: bold;
+	color: white;
 }
 

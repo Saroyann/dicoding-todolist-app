@@ -15,7 +15,23 @@
 <body>
     <nav>ToDo List</nav>
     <div id="container">
+        <div class="toDoBox">
+            <h1>Tambahkan yang harus dilakukan</h1>
+            <form action="">
+                <label for="toDo">masukkan hal yang harus dilakukan</label>
+                    <input id="inputToDo" type="text" placeholder="apa yang akan anda lakukan?" required> <span id="deleteAll" hidden>X</span>
+                <label id="dateLabel" for="date" >masukkan tanggal harus selesai</label>
+                <input id="date" type="date">
 
+                <input id="submit-btn" type="submit" disabled>
+            </form>
+        </div>
+        
     </div>
+
+    <script type="module" src="./js/index.mjs"></script>
+
+    <script type="module" src="./js/modules/date.mjs"></script>
+    <script type="module" src="./js/modules/inputOnchange.mjs"></script>
 </body>
 </html>
