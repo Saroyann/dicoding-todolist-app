@@ -115,8 +115,15 @@ position: relative;
 	position: absolute;
 	bottom: 5%;
 	right: 5%;
-	background-color: rgb(120, 163, 255);
 	font-weight: bold;
 	color: white;
+}
+
+.isNotActive {
+	background-color: gray;
+}
+
+.isActive {
+	background-color: rgb(120, 163, 255);
 }
 
