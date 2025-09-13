@@ -36,5 +36,5 @@ export const toDoLists = () => {
 }
 
   document.addEventListener(RENDER_EVENT, () => {
-        console.log(todos);
+        
     });
