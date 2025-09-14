@@ -115,8 +115,75 @@ position: relative;
 	position: absolute;
 	bottom: 5%;
 	right: 5%;
-	background-color: rgb(120, 163, 255);
 	font-weight: bold;
 	color: white;
 }
 
+.isNotActive {
+	background-color: gray;
+}
+
+.isActive {
+	background-color: rgb(120, 163, 255);
+}
+
+#container > .listsToDoBox {
+box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.183);
+padding: 3em;
+margin: 2em auto;
+width: 70%;
+border-radius: 20px;
+position: relative;
+}
+
+#container > .listsToDoBox > h1 {
+	text-align: center;
+	font-weight: bold;
+	font-size: 2em;
+}
+
+#container > .listsToDoBox > p {
+	text-align: center;
+	font-size: 1.5em;
+	margin-top: 30px;
+	font-weight: bold;
+	color: gray;
+}
+
+#container > .listsToDoBox > #todos {
+	margin-top: 2em;
+}
+
+.toDoItemContainer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border: 2px solid;
+	border-radius: 30px;
+	margin: 1em 0;
+	padding: 1em;
+}
+
+.date {
+	font-size: 20px;
+}
+
+.inner {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
+.items {
+	margin: 1em 2em;
+}
+
+.items > .inner {
+	font-size: 1.5em;
+}
+
+.status-btn {
+	cursor: pointer;
+	background-color: red;
+	padding: 20px;
+}
