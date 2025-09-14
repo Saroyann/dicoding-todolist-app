@@ -2,6 +2,7 @@ export const InputToDo = () => {
     const inputToDo = document.getElementById('inputToDo');
     const submitBtn = document.getElementById('submit-btn');
     const deleteAll = document.getElementById('deleteAll');
+    const emptyToDoStatus = document.getElementById('emptyMustToDoLists');
 
     submitBtn.classList.add('isNotActive');
 
@@ -28,4 +29,8 @@ export const InputToDo = () => {
         submitBtn.classList.remove('isActive');
         inputToDo.focus();
     })
+
+     submitBtn.addEventListener('click', () => {
+        emptyToDoStatus.setAttribute('hidden', '');
+    });
 }
