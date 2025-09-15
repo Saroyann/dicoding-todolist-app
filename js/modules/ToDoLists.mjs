@@ -42,9 +42,9 @@ export const toDoLists = () => {
        const textContainer = document.createElement('div');
        const todoItemContainer = document.createElement('div');
        const container = document.createElement('div');
-       const statusButton = document.createElement('div');
+       const checkButton = document.createElement('i');
        
-       statusButton.classList.add('status-btn');
+       checkButton.classList.add('bi', 'bi-check-circle');
        date.classList.add('date');
        textContainer.classList.add('inner');
        container.classList.add('items');
@@ -52,14 +52,13 @@ export const toDoLists = () => {
 
        task.innerText= toDoObject.task;
        date.innerText= toDoObject.timeStamps;
-       statusButton.innerText='test';
        
        textContainer.append(task, date);
        container.append(textContainer);
 
        container.setAttribute('id', `todo-${toDoObject.id}`);
       
-       todoItemContainer.append(container, statusButton);
+       todoItemContainer.append(container, checkButton);
 
        return todoItemContainer;
     }
