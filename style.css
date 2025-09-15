@@ -182,8 +182,8 @@ position: relative;
 	font-size: 1.5em;
 }
 
-.status-btn {
+.bi {
 	cursor: pointer;
-	background-color: red;
-	padding: 20px;
+	font-size: 2em;
+	margin-right: 0.5em;
 }
