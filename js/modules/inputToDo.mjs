@@ -7,8 +7,8 @@ export const InputToDo = () => {
     submitBtn.classList.add('isNotActive');
 
     inputToDo.addEventListener('input', () => {
-         const startTyping = inputToDo.value.length;
-        if(startTyping > 0) {
+        const startTyping = inputToDo.value.length;
+        if (startTyping > 0) {
             submitBtn.removeAttribute('disabled');
             deleteAll.removeAttribute('hidden');
             submitBtn.classList.remove('isNotActive');
@@ -22,7 +22,7 @@ export const InputToDo = () => {
     })
 
     deleteAll.addEventListener('click', () => {
-        inputToDo.value='';
+        inputToDo.value = '';
         deleteAll.setAttribute('hidden', '');
         submitBtn.setAttribute('disabled', '');
         submitBtn.classList.add('isNotActive');
@@ -30,7 +30,7 @@ export const InputToDo = () => {
         inputToDo.focus();
     })
 
-     submitBtn.addEventListener('click', () => {
+    submitBtn.addEventListener('click', () => {
         emptyToDoStatus.setAttribute('hidden', '');
     });
 }
