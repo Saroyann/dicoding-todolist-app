@@ -1,4 +1,6 @@
-import { dateToday } from "./date.mjs";
+import {
+    dateToday
+} from "./date.mjs";
 const RENDER_EVENT = 'render-todo';
 const todos = [];
 export const toDoLists = () => {
@@ -11,61 +13,123 @@ export const toDoLists = () => {
         return +new Date();
     }
 
-    const generateToDoObj = (id, task, timeStamps, state) => {
+    const generateToDoObj = (id, task, timeStamps, isCompleted) => {
         return {
-                id,
-                task,
-                timeStamps,
-                state
-               }
+            id,
+            task,
+            timeStamps,
+            isCompleted
+        }
     }
 
     const generateID = generateId();
-    const toDoObj = generateToDoObj(generateID, toDo,timeStamps,false);
+    const toDoObj = generateToDoObj(generateID, toDo, timeStamps, false);
     todos.push(toDoObj);
 
     document.dispatchEvent(new Event(RENDER_EVENT));
-    document.getElementById('inputToDo').value='';
-    document.getElementById('date').value='';
+    document.getElementById('inputToDo').value = '';
+    document.getElementById('date').value = '';
     dateToday();
     submitBtn.setAttribute('disabled', '');
     deleteAll.setAttribute('hidden', '');
 }
 
-  document.addEventListener(RENDER_EVENT, () => {
-        const uncompletedTasks = document.getElementById('todos');
-        uncompletedTasks.innerHTML='';
+document.addEventListener(RENDER_EVENT, () => {
+    const uncompletedTasks = document.getElementById('todos');
+    const emptyMustToDoStatus = document.getElementById('emptyMustToDoLists');
+    const emptyCompletedToDoStatus = document.getElementById('emptyCompletedToDoLists');
+    const completedTask = document.getElementById('completedTodos');
+
+    uncompletedTasks.innerHTML = '';
+    completedTask.innerHTML = '';
 
     const createToDo = (toDoObject) => {
-       const task = document.createElement('p');
-       const date = document.createElement('p');
-       const textContainer = document.createElement('div');
-       const todoItemContainer = document.createElement('div');
-       const container = document.createElement('div');
-       const statusButton = document.createElement('div');
-       
-       statusButton.classList.add('status-btn');
-       date.classList.add('date');
-       textContainer.classList.add('inner');
-       container.classList.add('items');
-       todoItemContainer.classList.add('toDoItemContainer');
+        const task = document.createElement('p');
+        const date = document.createElement('p');
+        const textContainer = document.createElement('div');
+        const todoItemContainer = document.createElement('div');
+        const container = document.createElement('div');
+        const completedBUttonContainer = document.createElement('div');
+        const checkButton = document.createElement('i');
+        const trashButton = document.createElement('i');
+        const undoButton = document.createElement('i');
 
-       task.innerText= toDoObject.task;
-       date.innerText= toDoObject.timeStamps;
-       statusButton.innerText='test';
-       
-       textContainer.append(task, date);
-       container.append(textContainer);
+        checkButton.classList.add('bi', 'bi-check-circle-fill');
+        trashButton.classList.add('bi', 'bi-trash-fill');
+        undoButton.classList.add('bi', 'bi-arrow-counterclockwise');
 
-       container.setAttribute('id', `todo-${toDoObject.id}`);
-      
-       todoItemContainer.append(container, statusButton);
+        completedBUttonContainer.append(undoButton, trashButton);
 
-       return todoItemContainer;
+        date.classList.add('date');
+        textContainer.classList.add('inner');
+        container.classList.add('items');
+        todoItemContainer.classList.add('toDoItemContainer');
+
+        task.innerText = toDoObject.task;
+        date.innerText = toDoObject.timeStamps;
+
+        checkButton.addEventListener('click', () => {
+            toDoObject.isCompleted = true;
+            const emptyToDoStatus = document.getElementById('emptyMustToDoLists');
+            const emptyCompletedToDoStatus = document.getElementById('emptyCompletedToDoLists');
+
+            emptyToDoStatus.removeAttribute('hidden');
+            emptyCompletedToDoStatus.setAttribute('hidden', '');
+            document.dispatchEvent(new Event(RENDER_EVENT));
+        });
+
+        undoButton.addEventListener('click', () => {
+            toDoObject.isCompleted = false;
+            document.dispatchEvent(new Event(RENDER_EVENT));
+        });
+
+        trashButton.addEventListener('click', () => {
+            const index = todos.findIndex(item => item.id === toDoObject.id);
+
+            if (index !== -1) {
+                todos.splice(index, 1);
+            }
+            document.dispatchEvent(new Event(RENDER_EVENT));
+        });
+
+        textContainer.append(task, date);
+        container.append(textContainer);
+
+        container.setAttribute('id', `todo-${toDoObject.id}`);
+
+        if (!toDoObject.isCompleted) {
+            todoItemContainer.append(container, checkButton);
+        } else {
+            todoItemContainer.append(container, completedBUttonContainer);
+        }
+
+
+        return todoItemContainer;
     }
 
-        for(const toDoLists of todos) {
-            const todoELement = createToDo(toDoLists);
+    for (const toDoLists of todos) {
+        const todoELement = createToDo(toDoLists);
+        if (!toDoLists.isCompleted) {
             uncompletedTasks.append(todoELement);
+        } else {
+            completedTask.append(todoELement);
         }
-    });
+    }
+
+    const hasUncompleted = todos.some(todo => !todo.isCompleted);
+    const hasCompleted = todos.some(todo => todo.isCompleted);
+
+    if (!hasUncompleted) {
+        emptyMustToDoStatus.removeAttribute('hidden');
+    } else {
+        emptyMustToDoStatus.setAttribute('hidden', '');
+    }
+
+    if (!hasCompleted) {
+        emptyCompletedToDoStatus.removeAttribute('hidden');
+    } else {
+        emptyCompletedToDoStatus.setAttribute('hidden', '');
+    }
+
+
+});

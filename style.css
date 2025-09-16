@@ -3,19 +3,87 @@
    License: none (public domain)
 */
 
-html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-a, abbr, acronym, address, big, cite, code,
-del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var,
-b, u, i, center,
-dl, dt, dd, ol, ul, li,
-fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
-menu, nav, output, ruby, section, summary,
-time, mark, audio, video {
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -23,26 +91,45 @@ time, mark, audio, video {
 	font: inherit;
 	vertical-align: baseline;
 }
+
 /* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
-footer, header, hgroup, menu, nav, section {
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
 	display: block;
 }
+
 body {
 	line-height: 1;
 	font-family: 'Quicksand', sans-serif;
 }
-ol, ul {
+
+ol,
+ul {
 	list-style: none;
 }
-blockquote, q {
+
+blockquote,
+q {
 	quotes: none;
 }
-blockquote:before, blockquote:after,
-q:before, q:after {
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
 	content: '';
 	content: none;
 }
+
 table {
 	border-collapse: collapse;
 	border-spacing: 0;
@@ -67,23 +154,23 @@ nav {
 	scrollbar-width: none;
 }
 
-#container > .toDoBox {
-box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.183);
-padding: 3em;
-margin: 2em auto;
-width: 70%;
-border-radius: 20px;
-height: 450px;
-position: relative;
+#container>.toDoBox {
+	box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.183);
+	padding: 3em;
+	margin: 2em auto;
+	width: 70%;
+	border-radius: 20px;
+	height: 450px;
+	position: relative;
 }
 
-#container > .toDoBox > h1 {
+#container>.toDoBox>h1 {
 	text-align: center;
 	font-weight: bold;
 	font-size: 2em;
 }
 
-#container > .toDoBox > form {
+#container>.toDoBox>form {
 	display: flex;
 	flex-direction: column;
 	gap: 1em;
@@ -91,12 +178,13 @@ position: relative;
 	margin-top: 2em;
 }
 
-#container > .toDoBox > form > input {
+#container>.toDoBox>form>input {
 	font-size: 1em;
 	padding: 1em;
 	border-radius: 20px;
 }
-#container > .toDoBox > form > #deleteAll {
+
+#container>.toDoBox>form>#deleteAll {
 	position: absolute;
 	right: 6%;
 	top: 33%;
@@ -105,11 +193,11 @@ position: relative;
 	cursor: pointer;
 }
 
-#container > .toDoBox > form > #date {
+#container>.toDoBox>form>#date {
 	cursor: pointer;
 }
 
-#container > .toDoBox > form > #submit-btn {
+#container>.toDoBox>form>#submit-btn {
 	cursor: pointer;
 	width: 200px;
 	position: absolute;
@@ -127,22 +215,22 @@ position: relative;
 	background-color: rgb(120, 163, 255);
 }
 
-#container > .listsToDoBox {
-box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.183);
-padding: 3em;
-margin: 2em auto;
-width: 70%;
-border-radius: 20px;
-position: relative;
+#container>.listsToDoBox {
+	box-shadow: 10px 10px 50px rgba(0, 0, 0, 0.183);
+	padding: 3em;
+	margin: 2em auto;
+	width: 70%;
+	border-radius: 20px;
+	position: relative;
 }
 
-#container > .listsToDoBox > h1 {
+#container>.listsToDoBox>h1 {
 	text-align: center;
 	font-weight: bold;
 	font-size: 2em;
 }
 
-#container > .listsToDoBox > p {
+#container>.listsToDoBox>p {
 	text-align: center;
 	font-size: 1.5em;
 	margin-top: 30px;
@@ -150,7 +238,7 @@ position: relative;
 	color: gray;
 }
 
-#container > .listsToDoBox > #todos {
+#container>.listsToDoBox>#todos {
 	margin-top: 2em;
 }
 
@@ -178,12 +266,16 @@ position: relative;
 	margin: 1em 2em;
 }
 
-.items > .inner {
+.items>.inner {
 	font-size: 1.5em;
 }
 
-.status-btn {
+.bi {
 	cursor: pointer;
-	background-color: red;
-	padding: 20px;
+	font-size: 2em;
+	margin-right: 0.5em;
+}
+
+.bi:hover {
+	color: blue;
 }
