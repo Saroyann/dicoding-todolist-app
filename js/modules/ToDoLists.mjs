@@ -3,6 +3,28 @@ import {
 } from "./date.mjs";
 const RENDER_EVENT = 'render-todo';
 const todos = [];
+
+const SAVED_EVENT = 'saved-todo';
+const STORAGE_KEY = 'TODO_APPS';
+
+const isStorageExist = () => {
+    if(typeof (Storage) === undefined) {
+        alert('browser anda tidak mendukung web storage');
+        return false;
+    }
+
+    return true;
+}
+
+const saveData = () => {
+    if (isStorageExist()) {
+        const parsed = JSON.stringify(todos);
+        localStorage.setItem(STORAGE_KEY, parsed);
+        document.dispatchEvent(new Event(SAVED_EVENT));
+    }
+}
+
+
 export const toDoLists = () => {
     const submitBtn = document.getElementById('submit-btn');
     const deleteAll = document.getElementById('deleteAll');
@@ -68,6 +90,7 @@ document.addEventListener(RENDER_EVENT, () => {
         task.innerText = toDoObject.task;
         date.innerText = toDoObject.timeStamps;
 
+        saveData();
         checkButton.addEventListener('click', () => {
             toDoObject.isCompleted = true;
             const emptyToDoStatus = document.getElementById('emptyMustToDoLists');
@@ -76,11 +99,13 @@ document.addEventListener(RENDER_EVENT, () => {
             emptyToDoStatus.removeAttribute('hidden');
             emptyCompletedToDoStatus.setAttribute('hidden', '');
             document.dispatchEvent(new Event(RENDER_EVENT));
+            saveData();
         });
 
         undoButton.addEventListener('click', () => {
             toDoObject.isCompleted = false;
             document.dispatchEvent(new Event(RENDER_EVENT));
+            saveData();
         });
 
         trashButton.addEventListener('click', () => {
@@ -90,6 +115,7 @@ document.addEventListener(RENDER_EVENT, () => {
                 todos.splice(index, 1);
             }
             document.dispatchEvent(new Event(RENDER_EVENT));
+            saveData();
         });
 
         textContainer.append(task, date);
@@ -130,6 +156,27 @@ document.addEventListener(RENDER_EVENT, () => {
     } else {
         emptyCompletedToDoStatus.setAttribute('hidden', '');
     }
-
-
 });
+
+const loadDataFromStorage = () => {
+    const serializedData = localStorage.getItem(STORAGE_KEY);
+    let data = JSON.parse(serializedData);
+
+    if(data !== null){
+        for (const todo of data){
+            todos.push(todo);
+        }
+    }
+
+    document.dispatchEvent(new Event(RENDER_EVENT));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if(isStorageExist()) {
+        loadDataFromStorage();
+    }
+});
+
+document.addEventListener(SAVED_EVENT, () => {
+    console.log(localStorage.getItem(STORAGE_KEY ));
+})
