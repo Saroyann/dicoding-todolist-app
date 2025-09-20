@@ -145,6 +145,21 @@ nav {
 	border-radius: 0px 0px 30px 30px;
 }
 
+#popupmsg {
+	padding: 2em;
+	border: 5px solid green;
+	width: 200px;
+	text-align: center;
+	font-size: 1em;
+	position: absolute;
+	background-color: white;
+	top: 2%;
+	left: 40%;
+	z-index: 2;
+	font-weight: bold;
+	border-radius: 20px;
+}
+
 #container {
 	margin: 0 auto;
 	margin-top: 2em;
