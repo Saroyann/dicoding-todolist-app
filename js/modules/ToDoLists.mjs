@@ -3,6 +3,7 @@ import {
 } from "./date.mjs";
 const RENDER_EVENT = 'render-todo';
 const todos = [];
+let popupTImeOut;
 
 const SAVED_EVENT = 'saved-todo';
 const STORAGE_KEY = 'TODO_APPS';
@@ -178,5 +179,19 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener(SAVED_EVENT, () => {
-    console.log(localStorage.getItem(STORAGE_KEY ));
+    const popupmsg = document.getElementById('popupmsg');
+
+    if(!popupmsg) {
+        return;
+    }
+
+    if(popupTImeOut){
+        clearTimeout(popupTImeOut);
+    }
+
+    popupmsg.removeAttribute('hidden');
+
+    popupTImeOut = setTimeout(() => {
+        popupmsg.setAttribute('hidden', '');
+    }, 2000);
 })
